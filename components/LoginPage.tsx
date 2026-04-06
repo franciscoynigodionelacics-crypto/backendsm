@@ -73,13 +73,25 @@ export default function LoginPage({ onForgotPassword }: LoginPageProps) {
             marginBottom: "16px", textTransform: "uppercase",
           }}>— SITE MANAGER </p>
 
-          <h1 className="font-display" style={{
-            fontSize: "42px", fontWeight: "800",
-            color: "#FFFFFF", lineHeight: "1.05",
-            marginBottom: "20px", letterSpacing: "-0.02em",
-          }}>
-            BayaniHub
-          </h1>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+            <img 
+              src="/logo_b.png" 
+              alt="BayaniHub Logo" 
+              style={{
+                width: "48px",
+                height: "48px",
+                objectFit: "contain"
+              }}
+            />
+            <h1 className="font-display" style={{
+              fontSize: "42px", fontWeight: "800",
+              color: "#FFFFFF", lineHeight: "1.05",
+              letterSpacing: "-0.02em",
+              margin: 0
+            }}>
+              BayaniHub
+            </h1>
+          </div>
 
           <p style={{
             color: "rgba(255,255,255,0.50)",

@@ -43,10 +43,16 @@ export default function SetPasswordPage({ onNext }: SetPasswordPageProps) {
         {/* Bottom overlay */}
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "36px 40px 52px", background: "linear-gradient(0deg, rgba(0,0,0,0.92) 0%, transparent 100%)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
-            <div style={{ width: "36px", height: "36px", background: "linear-gradient(135deg, #2965A2, #5E70DC)", borderRadius: "9px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
+            <div style={{ width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <img 
+                src="/logo_b.png" 
+                alt="Logo" 
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain"
+                }}
+              />
             </div>
             <span className="font-display" style={{ fontSize: "16px", fontWeight: "700", color: "#FFFFFF" }}>BayaniHub</span>
           </div>

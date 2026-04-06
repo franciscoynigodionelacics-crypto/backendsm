@@ -36,12 +36,7 @@ export default function VerifyOTPPage({ onBack, onNext }: VerifyOTPPageProps) {
   const timerPct = (timeLeft / 114) * 100;
   const timerColor = timeLeft > 60 ? "#5E70DC" : timeLeft > 30 ? "#f59e0b" : "#ef4444";
 
-  const LockIcon = () => (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  );
+
 
   return (
     <div
@@ -68,8 +63,16 @@ export default function VerifyOTPPage({ onBack, onNext }: VerifyOTPPageProps) {
 
         <div style={{ background: "rgba(255,255,255,0.07)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: "14px", padding: "20px", position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
-            <div style={{ width: "36px", height: "36px", background: "linear-gradient(135deg, #5E70DC, #2965A2)", borderRadius: "9px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <LockIcon />
+            <div style={{ width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <img 
+                src="/logo_b.png" 
+                alt="Logo" 
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain"
+                }}
+              />
             </div>
             <span style={{ fontSize: "14px", fontWeight: "600", color: "#FFFFFF" }}>Multi-Factor Authentication</span>
           </div>

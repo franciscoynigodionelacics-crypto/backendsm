@@ -42,15 +42,19 @@ export default function SuccessPage({ onSignIn }: SuccessPageProps) {
         <div style={{
           width: "36px",
           height: "36px",
-          background: "linear-gradient(135deg, #5E70DC, #2965A2)",
-          borderRadius: "8px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
+          <img 
+            src="/logo_b.png" 
+            alt="BayaniHub Logo" 
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain"
+            }}
+          />
         </div>
         <span className="font-display" style={{
           fontSize: "18px",
@@ -68,6 +72,7 @@ export default function SuccessPage({ onSignIn }: SuccessPageProps) {
         textAlign: "center",
         maxWidth: "500px",
         padding: "40px 36px",
+        marginTop: "80px",
       }}>
         {/* Animated checkmark */}
         <div className="animate-float" style={{
