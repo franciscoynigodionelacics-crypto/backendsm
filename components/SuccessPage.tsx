@@ -1,21 +1,25 @@
 "use client";
 
-import { Shield } from "lucide-react";
-
 interface SuccessPageProps {
   onSignIn: () => void;
+  mode: "email-sent" | "password-updated";
 }
 
-export default function SuccessPage({ onSignIn }: SuccessPageProps) {
+export default function SuccessPage({ onSignIn, mode }: SuccessPageProps) {
+  const title = mode === "password-updated" ? "Success!" : "Check Your Email";
+  const description =
+    mode === "password-updated"
+      ? "Your password has been successfully reset. You can now sign in with your new credentials."
+      : "We sent a Supabase recovery link to the email you entered. Open that link to continue to the password reset screen.";
+  const buttonLabel = mode === "password-updated" ? "Sign In to Dashboard" : "Return to Sign In";
+
   return (
     <div
       className="animate-scaleIn"
       style={{
         width: "100%",
         height: "100vh",
-        borderRadius: "0px",
         overflow: "hidden",
-        boxShadow: "none",
         background: "#FFFFFF",
         display: "flex",
         flexDirection: "column",
@@ -25,76 +29,66 @@ export default function SuccessPage({ onSignIn }: SuccessPageProps) {
         margin: 0,
       }}
     >
-      {/* Header */}
-      <div style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        background: "#FFFFFF",
-        borderBottom: "1.5px solid #5C6ED5",
-        padding: "20px 36px",
-        display: "flex",
-        alignItems: "center",
-        gap: "12px",
-        justifyContent: "center",
-      }}>
-        <div style={{
-          width: "36px",
-          height: "36px",
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          background: "#FFFFFF",
+          borderBottom: "1.5px solid #5C6ED5",
+          padding: "20px 36px",
           display: "flex",
           alignItems: "center",
+          gap: "12px",
           justifyContent: "center",
-        }}>
-          <img 
-            src="/logo_b.png" 
-            alt="BayaniHub Logo" 
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain"
-            }}
-          />
+        }}
+      >
+        <div style={{ width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <img src="/logo_b.png" alt="BayaniHub Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
         </div>
-        <span className="font-display" style={{
-          fontSize: "18px",
-          fontWeight: "700",
-          color: "#3E5A99",
-        }}>BayaniHub</span>
+        <span className="font-display" style={{ fontSize: "18px", fontWeight: "700", color: "#3E5A99" }}>
+          BayaniHub
+        </span>
       </div>
 
-      {/* Main Content */}
-      <div style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        maxWidth: "500px",
-        padding: "40px 36px",
-        marginTop: "80px",
-      }}>
-        {/* Animated checkmark */}
-        <div className="animate-float" style={{
-          width: "120px",
-          height: "120px",
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #5E70DC 0%, #2965A2 100%)",
+      <div
+        style={{
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          margin: "0 auto 40px",
-          boxShadow: "0 20px 60px rgba(94,112,220,0.25)",
-          position: "relative",
-          border: "2px solid #5C6ED5",
-        }}>
-          <div style={{
-            position: "absolute",
-            inset: "-12px",
+          textAlign: "center",
+          maxWidth: "500px",
+          padding: "40px 36px",
+          marginTop: "80px",
+        }}
+      >
+        <div
+          className="animate-float"
+          style={{
+            width: "120px",
+            height: "120px",
             borderRadius: "50%",
-            border: "2px solid rgba(94,112,220,0.15)",
-            animation: "pulse-ring 2.5s ease-in-out infinite",
-          }} />
+            background: "linear-gradient(135deg, #5E70DC 0%, #2965A2 100%)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            margin: "0 auto 40px",
+            boxShadow: "0 20px 60px rgba(94,112,220,0.25)",
+            position: "relative",
+            border: "2px solid #5C6ED5",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: "-12px",
+              borderRadius: "50%",
+              border: "2px solid rgba(94,112,220,0.15)",
+              animation: "pulse-ring 2.5s ease-in-out infinite",
+            }}
+          />
           <svg
             width="64"
             height="64"
@@ -110,75 +104,21 @@ export default function SuccessPage({ onSignIn }: SuccessPageProps) {
           </svg>
         </div>
 
-        <h1 className="font-display" style={{
-          fontSize: "42px",
-          fontWeight: "800",
-          color: "#3E5A99",
-          marginBottom: "16px",
-          letterSpacing: "-0.02em",
-        }}>
-          Success!
+        <h1 className="font-display" style={{ fontSize: "42px", fontWeight: "800", color: "#3E5A99", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+          {title}
         </h1>
 
-        <p style={{
-          fontSize: "16px",
-          color: "#5C6ED5",
-          lineHeight: "1.7",
-          marginBottom: "48px",
-          maxWidth: "380px",
-        }}>
-          Your password has been successfully reset. You can now sign in with your new credentials.
+        <p style={{ fontSize: "16px", color: "#5C6ED5", lineHeight: "1.7", marginBottom: "48px", maxWidth: "380px" }}>
+          {description}
         </p>
 
-        <button className="btn-primary" onClick={onSignIn} style={{
-          width: "100%",
-          maxWidth: "320px",
-          padding: "16px 32px",
-          fontSize: "15px",
-          fontWeight: "600",
-        }}>
-          Sign In to Dashboard
+        <button
+          className="btn-primary"
+          onClick={onSignIn}
+          style={{ width: "100%", maxWidth: "320px", padding: "16px 32px", fontSize: "15px", fontWeight: "600" }}
+        >
+          {buttonLabel}
         </button>
-
-        <div style={{ marginTop: "28px" }}>
-          <span style={{ fontSize: "13px", color: "#5C6ED5" }}>Need assistance? </span>
-          <a href="#" style={{
-            fontSize: "13px",
-            color: "#5E70DC",
-            fontWeight: "600",
-            textDecoration: "none",
-            borderBottom: "2px solid #5E70DC",
-          }}>Contact Support</a>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        background: "#FFFFFF",
-        borderTop: "1.5px solid #5C6ED5",
-        padding: "16px 36px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        fontSize: "12px",
-        color: "#5C6ED5",
-      }}>
-        <span>© 2025 BayaniHub</span>
-        <div style={{ display: "flex", gap: "24px" }}>
-          {["Privacy", "Terms", "Security"].map((item) => (
-            <a key={item} href="#" style={{
-              color: "#5C6ED5",
-              textDecoration: "none",
-              transition: "color 0.2s",
-            }} onMouseEnter={(e) => (e.currentTarget.style.color = "#5E70DC")} onMouseLeave={(e) => (e.currentTarget.style.color = "#5C6ED5")}>
-              {item}
-            </a>
-          ))}
-        </div>
       </div>
     </div>
   );
